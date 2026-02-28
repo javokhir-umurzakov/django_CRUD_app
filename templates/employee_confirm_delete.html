@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+ {% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Xodimni o'chirish</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container mt-5">
+    <h1>Rostdan ham {{ employee.full_name }}ni o'chirmoqchimisz?</h1>
+    <form method="POST">
+        {% csrf_token %}
+        <button class="btn btn-danger" type="submit">Ha, O'chirib tashla</button>
+        <a class="btn btn-secondary" href="{% url 'employee_list' %}">Orqaga</a>
+    </form>
+</div>
+</body>
+</html>
+{% endblock %}
